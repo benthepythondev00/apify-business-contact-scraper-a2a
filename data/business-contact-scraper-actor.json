@@ -1,0 +1,54 @@
+{
+  "actor": "benthepythondev/business-contact-scraper",
+  "actor_id": "m17Jw39opmFhRLX2S",
+  "name": "business-contact-scraper",
+  "title": "📇 local.ch Scraper - Swiss Business Contacts & Leads",
+  "username": "benthepythondev",
+  "description": "Switzerland Business Directory & Swiss Yellow Pages API (local.ch) for local business search across Swiss cities and cantons: extract phone, email, website, address, and category.",
+  "categories": [
+    "LEAD_GENERATION",
+    "AUTOMATION",
+    "BUSINESS"
+  ],
+  "picture_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-m17Jw39opmFhRLX2S-VNFesrWxy5-local-ch.png",
+  "store_url": "https://apify.com/benthepythondev/business-contact-scraper",
+  "version": "1.0.18",
+  "pricing": {
+    "model": "PAY_PER_EVENT",
+    "events": [
+      {
+        "key": "apify-actor-start",
+        "title": "Actor Start",
+        "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+        "price_usd_free": 5e-05,
+        "primary": false,
+        "one_time": true
+      },
+      {
+        "key": "apify-default-dataset-item",
+        "title": "result",
+        "description": "Single result in the default dataset.",
+        "price_usd_free": 0.002,
+        "primary": true,
+        "one_time": false
+      }
+    ]
+  },
+  "example_input": {
+    "source": "localch",
+    "searchQuery": "restaurant",
+    "cities": [
+      "zurich"
+    ],
+    "maxResults": 3,
+    "maxPages": 1,
+    "includeContactDetails": true,
+    "useApifyProxy": true
+  },
+  "stats": {
+    "total_runs": 239,
+    "total_users": 2,
+    "users_30d": 0
+  },
+  "generated_at": "2026-12-24T01:20:31Z"
+}

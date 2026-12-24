@@ -1,0 +1,94 @@
+{
+  "name": "📇 local.ch Scraper - Swiss Business Contacts & Leads",
+  "description": "Switzerland Business Directory & Swiss Yellow Pages API (local.ch) for local business search across Swiss cities and cantons: extract phone, email, website, address, and category.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-business-contact-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.18",
+  "documentationUrl": "https://apify.com/benthepythondev/business-contact-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "localch.search_businesses",
+      "name": "Search local.ch Swiss business directory and return business contact rows",
+      "description": "Run the local.ch Scraper Apify Actor for a business keyword and one or more Swiss cities or cantons and return one structured row per business. Maps to the Actor input schema: searchQuery (business type such as restaurant, Zahnarzt, hotel, Treuhand or Garage, default restaurant, up to 200 characters), cities (up to 50 Swiss city or canton slugs, default zurich), maxResults (1 to 1000, default 3), maxPages (1 to 200, default 1), includeContactDetails (default true), useApifyProxy (default true), minDelay and maxDelay. Rows carry name, phone, email, website, address, street, city, postal_code, country, category, latitude, longitude, source, source_url and scraped_at.",
+      "tags": [
+        "localch",
+        "local-ch",
+        "swiss-business",
+        "switzerland",
+        "yellow-pages",
+        "b2b-leads",
+        "business-contacts",
+        "lead-generation",
+        "local-business",
+        "directory",
+        "apify",
+        "web-scraping"
+      ],
+      "examples": [
+        "Find restaurants in zurich, maxResults 10",
+        "Search local.ch for Zahnarzt in bern, maxResults 20",
+        "{\"searchQuery\": \"hotel\", \"cities\": [\"lucerne\", \"zurich\"], \"maxResults\": 10}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "localch.contact_summary",
+      "name": "Summarize local.ch Swiss business rows by city, category, postal code and contact coverage",
+      "description": "Run the same local.ch search and return deterministic aggregates computed only from the returned rows: business_count, unique_business_count, city_count, category_count, by_city, by_category, by_postal_code, by_country, by_source (top 15 each), contact and field coverage counts for phone, email, website, address, street, postal code, city, category, coordinates and source URL, and phone, email and website coverage percentages. No figure is estimated or invented; counts are returned rows, not total local.ch listings, and contact fields are personal data under FADP and GDPR.",
+      "tags": [
+        "localch",
+        "swiss-business",
+        "business-statistics",
+        "contact-coverage",
+        "lead-generation",
+        "market-research",
+        "city-breakdown",
+        "category-breakdown",
+        "apify"
+      ],
+      "examples": [
+        "Summarize local.ch businesses for restaurant in zurich",
+        "Contact coverage stats for Treuhand in basel, maxResults 25",
+        "{\"skill\": \"localch.contact_summary\", \"searchQuery\": \"treuhand\", \"cities\": [\"basel\"], \"maxResults\": 25}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-m17Jw39opmFhRLX2S-VNFesrWxy5-local-ch.png"
+}

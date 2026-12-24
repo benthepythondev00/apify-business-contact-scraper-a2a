@@ -1,0 +1,55 @@
+# local.ch Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the local.ch Scraper Apify Actor, returning Swiss business contact rows and deterministic contact summaries.
+
+## What it is
+
+local.ch Scraper A2A is a self-hostable A2A v1.0 agent for finding Swiss businesses on local.ch with business names, phone numbers, email addresses, websites, addresses, postal codes, categories and coordinates. It wraps the public Apify Actor at https://apify.com/benthepythondev/business-contact-scraper. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `localch.search_businesses`: run the local.ch Scraper Actor for `searchQuery` (business type or keyword such as restaurant, Zahnarzt, hotel, Treuhand, Coiffeur or Garage; up to 200 characters; default restaurant) across `cities` (up to 50 Swiss city or canton slugs; default zurich), with `maxResults` (1 to 1000, default 3), `maxPages` (1 to 200, default 1), `includeContactDetails` (default true), `useApifyProxy` (default true), `minDelay` (default 1.5) and `maxDelay` (default 3.5). Returns rows with name, phone, email, website, address, street, city, postal_code, country, category, latitude, longitude, source, source_url and scraped_at.
+- `localch.contact_summary`: run the same search and compute business_count, unique_business_count, city_count, category_count, by_city, by_category, by_postal_code, by_country, by_source, field coverage counts, and phone, email and website coverage percentages from the returned rows only. Counts are returned rows, not total local.ch listings.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-business-contact-scraper-a2a.git
+cd apify-business-contact-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Default request: source localch, searchQuery restaurant, cities zurich, maxResults 3, maxPages 1, includeContactDetails true, useApifyProxy true, minDelay 1.5, maxDelay 3.5.
+- local.ch blocks datacenter IPs, so the Actor defaults to Apify residential proxy. Detail pages supply phone, email and website when includeContactDetails is true; listings without them return null.
+- An empty run ends SUCCEEDED with an empty dataset; the A2A server completes the task with count 0, items [] and a note explaining that no business rows came back.
+- Missing values in a summary are counted as unknown in distribution maps. Contact fields are personal data under the Swiss FADP and GDPR.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every request runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Live prices, plan discounts, limits and terms: https://apify.com/benthepythondev/business-contact-scraper
+- Source: https://github.com/benthepythondev00/apify-business-contact-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"searchQuery":"restaurant","cities":["zurich"],"maxResults":10}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or by local.ch. Names, phone numbers and emails in the returned rows are personal data under the Swiss FADP and GDPR; use them only with a lawful basis.

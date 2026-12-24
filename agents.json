@@ -1,0 +1,314 @@
+[
+  {
+    "name": "📇 local.ch Scraper - Swiss Business Contacts & Leads",
+    "description": "Switzerland Business Directory & Swiss Yellow Pages API (local.ch) for local business search across Swiss cities and cantons: extract phone, email, website, address, and category.",
+    "url": "https://apify-business-contact-scraper-a2a.example.com/a2a",
+    "version": "1.0.18",
+    "capabilities": [
+      {
+        "name": "search_businesses",
+        "description": "Search local.ch for a Swiss business keyword and city list and return business rows with name, phone, email, website, address, postal code, category and coordinates.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "localch"
+              ],
+              "default": "localch",
+              "description": "Directory to scrape. Only localch (local.ch, Switzerland) is supported."
+            },
+            "searchQuery": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "restaurant",
+              "description": "Business type or keyword, for example restaurant, Zahnarzt, hotel, Treuhand, Coiffeur or Garage. 1 to 200 characters. Omitted or blank uses restaurant, matching the Actor schema default."
+            },
+            "cities": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "default": [
+                "zurich"
+              ],
+              "description": "One or more Swiss cities or cantons as slugs, for example zurich, geneva, basel, bern, lausanne, lucerne, lugano or st-gallen. Up to 50 entries. Omitted or empty uses zurich."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 3,
+              "description": "Maximum business rows returned, 1 to 1000, default 3. The server caps collection at 1000 dataset rows; the Actor itself accepts up to 50000."
+            },
+            "maxPages": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 1,
+              "description": "Result pages scraped per city, 1 to 200, default 1. Each local.ch page holds roughly 20 businesses."
+            },
+            "includeContactDetails": {
+              "type": "boolean",
+              "default": true,
+              "description": "When true (default) the Actor visits each business detail page to extract phone, email and website. When false it returns search-page fields only, so email and website are null."
+            },
+            "useApifyProxy": {
+              "type": "boolean",
+              "default": true,
+              "description": "Route requests through Apify residential proxy (default true). local.ch blocks datacenter IPs."
+            },
+            "minDelay": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 30,
+              "default": 1.5,
+              "description": "Minimum delay in seconds between paginated requests, 0 to 30, default 1.5."
+            },
+            "maxDelay": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60,
+              "default": 3.5,
+              "description": "Maximum delay in seconds between paginated requests, 0 to 60, default 3.5."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One Swiss business row with fields name, phone, email, website, address, street, city, postal_code, country, category, latitude, longitude, source, source_url and scraped_at. Missing fields are null; source is localch and source_url is the canonical local.ch detail page URL."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "contact_summary",
+        "description": "Aggregate returned local.ch business rows into city, category, postal code and country counts, field coverage counts and contact coverage percentages.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "localch"
+              ],
+              "default": "localch",
+              "description": "Directory to scrape. Only localch (local.ch, Switzerland) is supported."
+            },
+            "searchQuery": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "restaurant",
+              "description": "Business type or keyword, for example restaurant, Zahnarzt, hotel, Treuhand, Coiffeur or Garage. 1 to 200 characters. Omitted or blank uses restaurant, matching the Actor schema default."
+            },
+            "cities": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "default": [
+                "zurich"
+              ],
+              "description": "One or more Swiss cities or cantons as slugs, for example zurich, geneva, basel, bern, lausanne, lucerne, lugano or st-gallen. Up to 50 entries. Omitted or empty uses zurich."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 3,
+              "description": "Maximum business rows returned, 1 to 1000, default 3. The server caps collection at 1000 dataset rows; the Actor itself accepts up to 50000."
+            },
+            "maxPages": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 1,
+              "description": "Result pages scraped per city, 1 to 200, default 1. Each local.ch page holds roughly 20 businesses."
+            },
+            "includeContactDetails": {
+              "type": "boolean",
+              "default": true,
+              "description": "When true (default) the Actor visits each business detail page to extract phone, email and website. When false it returns search-page fields only, so email and website are null."
+            },
+            "useApifyProxy": {
+              "type": "boolean",
+              "default": true,
+              "description": "Route requests through Apify residential proxy (default true). local.ch blocks datacenter IPs."
+            },
+            "minDelay": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 30,
+              "default": 1.5,
+              "description": "Minimum delay in seconds between paginated requests, 0 to 30, default 1.5."
+            },
+            "maxDelay": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60,
+              "default": 3.5,
+              "description": "Maximum delay in seconds between paginated requests, 0 to 60, default 3.5."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "business_count": {
+                  "type": "integer"
+                },
+                "unique_business_count": {
+                  "type": "integer"
+                },
+                "city_count": {
+                  "type": "integer"
+                },
+                "by_city": {
+                  "type": "object"
+                },
+                "category_count": {
+                  "type": "integer"
+                },
+                "by_category": {
+                  "type": "object"
+                },
+                "by_postal_code": {
+                  "type": "object"
+                },
+                "by_country": {
+                  "type": "object"
+                },
+                "by_source": {
+                  "type": "object"
+                },
+                "with_phone_count": {
+                  "type": "integer"
+                },
+                "with_email_count": {
+                  "type": "integer"
+                },
+                "with_website_count": {
+                  "type": "integer"
+                },
+                "with_address_count": {
+                  "type": "integer"
+                },
+                "with_street_count": {
+                  "type": "integer"
+                },
+                "with_postal_code_count": {
+                  "type": "integer"
+                },
+                "with_city_count": {
+                  "type": "integer"
+                },
+                "with_category_count": {
+                  "type": "integer"
+                },
+                "with_coordinates_count": {
+                  "type": "integer"
+                },
+                "with_source_url_count": {
+                  "type": "integer"
+                },
+                "phone_coverage_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "email_coverage_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "website_coverage_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "authentication": {
+      "type": "none"
+    },
+    "logo_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-m17Jw39opmFhRLX2S-VNFesrWxy5-local-ch.png",
+    "agent_card_url": "https://apify-business-contact-scraper-a2a.example.com/.well-known/agent-card.json",
+    "documentation_url": "https://apify.com/benthepythondev/business-contact-scraper"
+  }
+]
